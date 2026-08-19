@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>클릭! 건강한 학교 만들기 | Health-Tech School</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        health: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2 font-black text-lg sm:text-xl text-slate-900">
+                    <span class="w-9 h-9 bg-health-600 text-white rounded-xl flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-heart-pulse text-lg"></i>
+                    </span>
+                    <span>건강한 학교 <span class="text-health-600 font-extrabold">만들기</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#campaigns" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-health-600 hover:bg-slate-50 transition">보건 캠페인 (8종)</a>
+                    <a href="#calculator" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-health-600 hover:bg-slate-50 transition">카페인/당 계산기</a>
+                    <a href="#quiz-section" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-health-600 hover:bg-slate-50 transition">OX퀴즈 & 자가진단</a>
+                    <a href="#timer-section" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-health-600 hover:bg-slate-50 transition">1분 휴식 타이머</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 text-sm font-medium">
+            <a href="#campaigns" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-health-50 hover:text-health-600">보건 캠페인 가이드</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-health-50 hover:text-health-600">카페인 & 당류 계산기</a>
+            <a href="#quiz-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-health-50 hover:text-health-600">보건 퀴즈 & 자가진단</a>
+            <a href="#timer-section" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-health-50 hover:text-health-600">1분 휴식 타이머</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-health-900 text-white py-12 sm:py-16 px-4 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto relative z-10 text-center sm:text-left flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-health-500/20 text-health-300 border border-health-500/30 mb-4">
+                        <i class="fa-solid fa-shield-halved"></i> 교내 보건 및 디지털 건강 종합 플랫폼
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4">
+                        컴퓨터와 함께하는<br>
+                        <span class="text-health-500">더 올바르고 건강한</span> 학교 생활
+                    </h1>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6">
+                        질병관리청, 식품의약품안전처, 대한안과학회, 보건복지부의 공식 검증 지침을 기반으로 한 8가지 핵심 보건 가이드, 영양 계산기, 참여형 퀴즈 및 교실 스트레칭을 실천해 보세요.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                        <a href="#campaigns" class="px-5 py-3 rounded-xl bg-health-600 hover:bg-health-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-health-600/30 transition flex items-center gap-2">
+                            8대 보건 가이드 보기 <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#calculator" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm backdrop-blur-sm border border-white/10 transition flex items-center gap-2">
+                            <i class="fa-solid fa-calculator"></i> 카페인/당 계산기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Grid Highlights -->
+                <div class="w-full max-w-xs sm:max-w-sm grid grid-cols-2 gap-3 text-slate-800">
+                    <div class="bg-white/95 backdrop-blur p-3.5 rounded-2xl shadow-lg border border-white/20">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold mb-2">
+                            <i class="fa-solid fa-eye text-base"></i>
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-400">시력 보호</div>
+                        <div class="text-xs font-black text-slate-800">20-20-20 법칙</div>
+                    </div>
+                    <div class="bg-white/95 backdrop-blur p-3.5 rounded-2xl shadow-lg border border-white/20">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold mb-2">
+                            <i class="fa-solid fa-bolt text-base"></i>
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-400">고카페인 주의</div>
+                        <div class="text-xs font-black text-slate-800">1일 125mg 이하</div>
+                    </div>
+                    <div class="bg-white/95 backdrop-blur p-3.5 rounded-2xl shadow-lg border border-white/20">
+                        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold mb-2">
+                            <i class="fa-solid fa-heart-pulse text-base"></i>
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-400">응급처치</div>
+                        <div class="text-xs font-black text-slate-800">CPR & AED 수칙</div>
+                    </div>
+                    <div class="bg-white/95 backdrop-blur p-3.5 rounded-2xl shadow-lg border border-white/20">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold mb-2">
+                            <i class="fa-solid fa-moon text-base"></i>
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-400">수면 위생</div>
+                        <div class="text-xs font-black text-slate-800">취침 전 스마트폰 X</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="campaigns" class="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+                <div>
+                    <span class="text-xs font-extrabold text-health-600 tracking-wider uppercase">Official Health Guides</span>
+                    <h2 class="text-2xl font-black text-slate-900 tracking-tight mt-1">📌 교내 8대 보건 수칙 가이드</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">공인 기관의 최신 지침을 기반으로 체계적으로 구성된 교내 건강 수칙입니다.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex items-center gap-1.5 mt-4 sm:mt-0 overflow-x-auto no-scrollbar py-1">
+                    <button onclick="filterCampaigns('all', this)" class="filter-btn bg-health-600 text-white text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap transition">전체 (8)</button>
+                    <button onclick="filterCampaigns('pose', this)" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap transition">자세/시력</button>
+                    <button onclick="filterCampaigns('substance', this)" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap transition">카페인/당류</button>
+                    <button onclick="filterCampaigns('hygiene', this)" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap transition">위생/응급</button>
+                    <button onclick="filterCampaigns('mental', this)" class="filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap transition">수면/마음건강</button>
+                </div>
+            </div>
+
+            <!-- Campaign Cards Grid -->
+            <div id="campaign-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dynamic Content via JS -->
+            </div>
+        </section>
+
+        <section id="calculator" class="py-12 bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-3">
+                        <i class="fa-solid fa-calculator"></i> 식약처 기준 데이터 기반
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight">🥤 나의 일일 카페인 & 당류 섭취량 계산기</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                        오늘 마셨거나 즐겨 마시는 음료를 선택해 보세요. 청소년 일일 최대 권장량과 비교해 드립니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Drink Selection Items -->
+                    <div class="lg:col-span-7 bg-slate-800/80 rounded-3xl p-6 border border-slate-700 shadow-xl">
+                        <h3 class="text-base font-bold mb-4 text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-mug-hot text-amber-400"></i> 마신 음료 선택 (수량 클릭)
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="drink-selector-list">
+                            <!-- JS Inject Drink Options -->
+                        </div>
+                    </div>
+
+                    <!-- Calculation Results & Gauges -->
+                    <div class="lg:col-span-5 bg-slate-950/90 rounded-3xl p-6 border border-slate-800 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-6">
+                                <h3 class="text-base font-bold text-white">📊 오늘의 총 섭취량 결과</h3>
+                                <button onclick="resetDrinkCalc()" class="text-xs text-slate-400 hover:text-slate-200 underline">
+                                    <i class="fa-solid fa-rotate-left mr-1"></i> 초기화
+                                </button>
+                            </div>
+
+                            <!-- Caffeine Gauge -->
+                            <div class="mb-6">
+                                <div class="flex items-center justify-between text-xs font-bold mb-2">
+                                    <span class="text-amber-400"><i class="fa-solid fa-bolt mr-1"></i> 카페인 (Caffeine)</span>
+                                    <span id="caffeine-val-text" class="text-white">0 / 125 mg</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden p-0.5">
+                                    <div id="caffeine-bar" class="bg-amber-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1.5" id="caffeine-status-msg">
+                                    기준: 체중 50kg 청소년 일일 최대 권장량 (125mg)
+                                </p>
+                            </div>
+
+                            <!-- Sugar Gauge -->
+                            <div class="mb-6">
+                                <div class="flex items-center justify-between text-xs font-bold mb-2">
+                                    <span class="text-rose-400"><i class="fa-solid fa-cubes-stacked mr-1"></i> 당류 (Sugar)</span>
+                                    <span id="sugar-val-text" class="text-white">0 / 25 g</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden p-0.5">
+                                    <div id="sugar-bar" class="bg-rose-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1.5" id="sugar-status-msg">
+                                    기준: WHO 청소년 가공식품 통한 일일 당류 권장량 (25g)
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Banner -->
+                        <div id="calc-advice-box" class="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs leading-relaxed text-slate-300">
+                            음료 아이콘을 클릭하여 섭취한 양을 입력해 보세요.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz-section" class="py-12 bg-slate-100 border-y border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-health-100 text-health-800 border border-health-200 mb-3">
+                        <i class="fa-solid fa-list-check"></i> 상식 점검 & 자가진단
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">💡 참여형 보건 OX 퀴즈 (10문항) & 건강 자가진단</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">올바른 보건 상식을 테스트하고 컴퓨터 사용 자세와 수면 상태를 진단해 보세요.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- OX Quiz Card (Left) -->
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                <i class="fa-solid fa-circle-question"></i> 보건 상식 OX 테스트
+                            </span>
+                            <span id="quiz-progress-text" class="text-xs font-extrabold text-slate-400">문제 1 / 10</span>
+                        </div>
+
+                        <!-- Active Quiz Area -->
+                        <div id="quiz-box">
+                            <div class="mb-2 text-xs font-extrabold text-health-600 uppercase tracking-wider" id="quiz-category">카테고리</div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-6 min-h-[60px]" id="quiz-question">
+                                문제 들어가는 자리
+                            </h3>
+
+                            <!-- Feedback Message Box -->
+                            <div id="quiz-feedback" class="hidden p-4 rounded-2xl mb-6 text-xs sm:text-sm leading-relaxed"></div>
+
+                            <!-- Answer Buttons -->
+                            <div class="grid grid-cols-2 gap-4" id="quiz-options">
+                                <button onclick="submitAnswer(true)" class="py-4 rounded-2xl border-2 border-slate-200 hover:border-health-500 hover:bg-health-50 text-slate-800 hover:text-health-700 font-black text-2xl transition flex flex-col items-center gap-1">
+                                    <span>⭕</span>
+                                    <span class="text-xs font-bold">그렇다 (O)</span>
+                                </button>
+                                <button onclick="submitAnswer(false)" class="py-4 rounded-2xl border-2 border-slate-200 hover:border-rose-500 hover:bg-rose-50 text-slate-800 hover:text-rose-700 font-black text-2xl transition flex flex-col items-center gap-1">
+                                    <span>❌</span>
+                                    <span class="text-xs font-bold">아니다 (X)</span>
+                                </button>
+                            </div>
+
+                            <div id="quiz-next-btn-wrap" class="hidden mt-6 text-right">
+                                <button onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
+                                    다음 문제로 <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Result Box -->
+                        <div id="quiz-result-box" class="hidden text-center py-8">
+                            <div class="w-16 h-16 bg-health-100 text-health-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 mb-2">퀴즈 완주!</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mb-4">총 10문제 중 <span id="quiz-score" class="font-black text-health-600 text-lg">0</span>문제를 맞히셨습니다.</p>
+                            <p class="text-xs text-slate-500 mb-6" id="quiz-evaluation-msg"></p>
+                            <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-health-600 hover:bg-health-500 text-white font-bold text-xs shadow-md transition">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> 처음부터 다시 풀기
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dual Self-Diagnostics (Right) -->
+                    <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <!-- Diagnostic Switch Tabs -->
+                        <div class="flex items-center gap-2 border-b border-slate-100 pb-4 mb-4">
+                            <button id="tab-btn-posture" onclick="switchDiagTab('posture')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-health-600 text-white transition">
+                                💻 거북목/자세 진단
+                            </button>
+                            <button id="tab-btn-sleep" onclick="switchDiagTab('sleep')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                                🌙 수면 건강 진단
+                            </button>
+                        </div>
+
+                        <!-- Posture Diagnostic Panel -->
+                        <div id="diag-panel-posture">
+                            <h3 class="text-base font-bold text-slate-900 mb-2">거북목 & 나쁜 자세 체크</h3>
+                            <p class="text-xs text-slate-500 mb-4">해당되는 항목에 체크해 보세요.</p>
+                            <div class="space-y-2.5 text-xs font-medium text-slate-700 mb-6">
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcPostureRisk()" class="posture-chk rounded text-health-600 focus:ring-health-500 mt-0.5">
+                                    <span>모니터를 볼 때 고개가 앞으로 쏠리거나 숙여진다.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcPostureRisk()" class="posture-chk rounded text-health-600 focus:ring-health-500 mt-0.5">
+                                    <span>컴퓨터 사용 후 어깨나 뒷목이 자주 뻐근하다.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcPostureRisk()" class="posture-chk rounded text-health-600 focus:ring-health-500 mt-0.5">
+                                    <span>화면 집중 시 눈이 쉽게 건조하고 피로하다.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcPostureRisk()" class="posture-chk rounded text-health-600 focus:ring-health-500 mt-0.5">
+                                    <span>의자 등받이에 허리를 밀착하지 않는 편이다.</span>
+                                </label>
+                            </div>
+                            <div id="posture-result" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-center font-bold text-slate-600">
+                                항목을 선택하여 자세 상태를 확인하세요.
+                            </div>
+                        </div>
+
+                        <!-- Sleep Diagnostic Panel -->
+                        <div id="diag-panel-sleep" class="hidden">
+                            <h3 class="text-base font-bold text-slate-900 mb-2">청소년 수면 패턴 진단</h3>
+                            <p class="text-xs text-slate-500 mb-4">평소 수면 습관에 해당하는 항목을 체크하세요.</p>
+                            <div class="space-y-2.5 text-xs font-medium text-slate-700 mb-6">
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcSleepRisk()" class="sleep-chk rounded text-indigo-600 focus:ring-indigo-500 mt-0.5">
+                                    <span>잠자리에 들어서 30분 이상 잠들지 못한다.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcSleepRisk()" class="sleep-chk rounded text-indigo-600 focus:ring-indigo-500 mt-0.5">
+                                    <span>불을 끈 상태에서 스마트폰을 20분 이상 본다.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcSleepRisk()" class="sleep-chk rounded text-indigo-600 focus:ring-indigo-500 mt-0.5">
+                                    <span>낮 수업 시간에 졸리거나 집중력이 많이 저하된다.</span>
+                                </label>
+                                <label class="flex items-start gap-2.5 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+                                    <input type="checkbox" onchange="calcSleepRisk()" class="sleep-chk rounded text-indigo-600 focus:ring-indigo-500 mt-0.5">
+                                    <span>평일 수면 시간이 7시간 미만이다.</span>
+                                </label>
+                            </div>
+                            <div id="sleep-result" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-center font-bold text-slate-600">
+                                항목을 선택하여 수면 상태를 확인하세요.
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="timer-section" class="py-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-700">
+                <div class="max-w-3xl mx-auto text-center">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-health-500/20 text-health-300 border border-health-500/30 mb-4">
+                        <i class="fa-solid fa-clock"></i> 교실 디지털 휴식 타이머 (4가지 모드)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black mb-3">수업 및 컴퓨터 후, 맞춤 스트레칭</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-8">
+                        목표 시간에 맞는 프리셋을 선택하고 타이머에 맞춰 피로를 완화해 보세요.
+                    </p>
+
+                    <!-- Timer Preset Selection Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                        <button id="preset-pose" onclick="setTimerPreset(60, '1분 거북목/어깨 스트레칭', 'pose')" class="preset-btn bg-health-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                            🧘 1분 목 스트레칭
+                        </button>
+                        <button id="preset-eye" onclick="setTimerPreset(20, '20초 눈 조절근 휴식 (20-20-20)', 'eye')" class="preset-btn bg-white/10 text-slate-300 border border-white/10 hover:bg-white/20 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                            👁️ 20초 먼 곳 바라보기
+                        </button>
+                        <button id="preset-breath" onclick="setTimerPreset(120, '2분 횡격막 안심 호흡법', 'breath')" class="preset-btn bg-white/10 text-slate-300 border border-white/10 hover:bg-white/20 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                            🫁 2분 심호흡
+                        </button>
+                        <button id="preset-wrist" onclick="setTimerPreset(180, '3분 손목 & 허리 이완 스트레칭', 'wrist')" class="preset-btn bg-white/10 text-slate-300 border border-white/10 hover:bg-white/20 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                            🖐️ 3분 손목/허리 스트레칭
+                        </button>
+                    </div>
+
+                    <!-- Digital Clock Display -->
+                    <div class="bg-slate-950/70 rounded-3xl border border-slate-800 p-6 sm:p-8 mb-8 backdrop-blur max-w-md mx-auto">
+                        <div id="timer-icon" class="text-health-500 text-4xl mb-2">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <div id="timer-title" class="text-xs font-bold text-slate-400 mb-2">1분 거북목/어깨 스트레칭</div>
+                        <div id="timer-display" class="text-5xl sm:text-6xl font-black font-mono tracking-wider text-white mb-4">01:00</div>
+                        <p id="timer-desc" class="text-xs text-slate-300 leading-relaxed min-h-[36px]">
+                            허리를 곧게 펴고 고개를 천천히 오른쪽, 왼쪽으로 10초씩 지그시 눌러줍니다.
+                        </p>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex items-center justify-center gap-3">
+                        <button onclick="toggleTimer()" class="px-8 py-3.5 rounded-2xl bg-health-600 hover:bg-health-500 text-white font-bold text-sm shadow-lg shadow-health-600/40 transition flex items-center">
+                            <i class="fa-solid fa-play mr-2" id="timer-toggle-icon"></i>
+                            <span id="timer-toggle-text">시작하기</span>
+                        </button>
+                        <button onclick="resetTimer()" class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm border border-slate-700 transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> 리셋
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Campaign Detail -->
+    <div id="campaign-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-100 p-6 sm:p-8 transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            <div id="modal-content">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-800">
+            <i class="fa-solid fa-circle-check text-health-500"></i>
+            <span id="toast-msg">알림 메시지</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="font-bold text-slate-200">클릭! 건강한 학교 만들기 (Health-Tech School)</p>
+                <p class="text-slate-500 mt-1">자료 출처: 질병관리청, 식품의약품안전처, 대한안과학회, 보건복지부, 소방청</p>
+            </div>
+            <div class="text-slate-500">
+                교내 보건 봉사활동 및 학생 건강증진 프로젝트
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. Expanded Official Health Data (8 Cards) ---
+        const campaignsData = [
+            {
+                id: 1,
+                category: 'pose',
+                catLabel: '자세/시력',
+                badgeBg: 'bg-emerald-100 text-emerald-800',
+                title: '컴퓨터 거북목 & 안구건조 예방 (20-20-20 법칙)',
+                shortDesc: '20분마다 20초 동안 6m(20피트) 떨어진 먼 곳을 시선 처리하여 눈 조절근의 피로를 해소하세요.',
+                source: '출처: 대한안과학회 / AAO',
+                icon: 'fa-eye',
+                iconBg: 'bg-emerald-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">🖥️ 대한안과학회 디지털 눈·자세 수칙</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-disc pl-5">
+                        <li><strong>20-20-20 법칙:</strong> 화면 사용 20분마다 20초간 6m 이상 먼 곳을 응시합니다.</li>
+                        <li><strong>화면 높이:</strong> 모니터 상단이 눈높이와 수평이 되도록 조절합니다.</li>
+                        <li><strong>의식적 눈 깜빡임:</strong> 몰입 시 눈 깜빡임이 50% 이상 감소하므로 의식적으로 감아 안구 건조를 예방합니다.</li>
+                    </ul>
+                    <div class="p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 font-medium border border-emerald-200">
+                        📌 검증 근거: 대한안과학회 안구건조증 및 디지털기기 사용 가이드라인
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                category: 'substance',
+                catLabel: '카페인/당류',
+                badgeBg: 'bg-amber-100 text-amber-800',
+                title: '청소년 고카페인 음료 과다섭취 주의',
+                shortDesc: '청소년 일일 최대 카페인 권고량은 체중 1kg당 2.5mg (50kg 기준 125mg 이하)입니다.',
+                source: '출처: 식품의약품안전처',
+                icon: 'fa-bolt',
+                iconBg: 'bg-amber-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">⚡ 식약처 고카페인 음료 안전 수칙</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-3">시중 에너지만 음료 1캔에는 60~100mg 이상의 카페인이 포함되어 있어 하루 2캔 이상 복용 시 청소년 기준을 초과합니다.</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-disc pl-5">
+                        <li><strong>부작용:</strong> 수면 장애, 심장 두근거림, 불안, 성장기 칼슘 흡수 방해</li>
+                        <li><strong>확인 사항:</strong> 제품 라벨의 '고카페인 함유' 및 총 카페인 함량(mg)을 점검하세요.</li>
+                    </ul>
+                    <div class="p-3 bg-amber-50 rounded-xl text-xs text-amber-800 font-medium border border-amber-200">
+                        📌 검증 근거: 식품의약품안전처 고카페인 음료 안전관리 정보
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                category: 'substance',
+                catLabel: '카페인/당류',
+                badgeBg: 'bg-orange-100 text-orange-800',
+                title: '액상과당 & 음료 속 당류 줄이기',
+                shortDesc: '청소년의 가공식품을 통한 당류 섭취는 하루 총 열량의 10%(25g 기준) 미만이어야 합니다.',
+                source: '출처: WHO / 식품의약품안전처',
+                icon: 'fa-cubes-stacked',
+                iconBg: 'bg-orange-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">🥤 당류 과다 섭취 예방 수칙</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-3">탄산음료나 버블티 1잔에는 약 30~40g 이상의 당류가 들어있어 단 한 잔으로 일일 권장량을 초과합니다.</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-disc pl-5">
+                        <li><strong>액상과당의 위험성:</strong> 설탕보다 흡수가 빠르고 뇌의 배부름 신호를 억제하여 비만 및 소아 당뇨 유발.</li>
+                        <li><strong>실천 방안:</strong> 음료 구매 시 무당/제로 음료를 우선 고르거나 시원한 물을 마십니다.</li>
+                    </ul>
+                    <div class="p-3 bg-orange-50 rounded-xl text-xs text-orange-800 font-medium border border-orange-200">
+                        📌 검증 근거: 식품의약품안전처 청소년 당류 줄이기 캠페인
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                category: 'hygiene',
+                catLabel: '위생/응급',
+                badgeBg: 'bg-cyan-100 text-cyan-800',
+                title: '올바른 손 씻기 6단계 (30초 이상 수칙)',
+                shortDesc: '흐르는 물과 비누로 30초 이상 6단계 순서에 따라 손을 씻어 세균을 대부분 제거하세요.',
+                source: '출처: 질병관리청 (KDCA)',
+                icon: 'fa-hands-bubbles',
+                iconBg: 'bg-cyan-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">🧼 질병관리청 올바른 손 씻기 6단계</h4>
+                    <ol class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-decimal pl-5">
+                        <li>손바닥과 손바닥을 대고 문질러 줍니다.</li>
+                        <li>손등과 손바닥을 대고 문질러 줍니다.</li>
+                        <li>손깍지를 끼고 손가락 사이를 닦아줍니다.</li>
+                        <li>두 손을 모아 손가락을 문질러 줍니다.</li>
+                        <li>엄지손가락을 반대편 손바닥으로 감싸 돌려줍니다.</li>
+                        <li>손톱 끝을 반대편 손바닥에 문질러 손톱 밑을 깨끗이 합니다.</li>
+                    </ol>
+                    <div class="p-3 bg-cyan-50 rounded-xl text-xs text-cyan-800 font-medium border border-cyan-200">
+                        📌 검증 근거: 질병관리청 감염병 예방 손 씻기 표준 수칙
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                category: 'hygiene',
+                catLabel: '위생/응급',
+                badgeBg: 'bg-rose-100 text-rose-800',
+                title: '교내 응급상황 대응 (심폐소생술 CPR & AED)',
+                shortDesc: '갑작스러운 쓰러짐 발생 시 119 신고 후 분당 100~120회 속도로 가슴 압박을 실시합니다.',
+                source: '출처: 소방청 / 질병관리청',
+                icon: 'fa-heart-pulse',
+                iconBg: 'bg-rose-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">🚑 교내 심폐소생술(CPR) 핵심 단계</h4>
+                    <ol class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-decimal pl-5">
+                        <li><strong>반응 및 호흡 확인:</strong> 환자의 어깨를 두드리며 반응을 살핍니다.</li>
+                        <li><strong>119 신고 & AED 요청:</strong> 주변 사람을 특정 지정하여 119 신고와 보건실 AED(자동심장충격기)를 요청합니다.</li>
+                        <li><strong>가슴 압박:</strong> 가슴 뼈 아래쪽 1/2 지점을 5~6cm 깊이, 분당 100~120회 속도로 압박합니다.</li>
+                    </ol>
+                    <div class="p-3 bg-rose-50 rounded-xl text-xs text-rose-800 font-medium border border-rose-200">
+                        📌 검증 근거: 한국심폐소생술협회 및 소방청 심폐소생술 가이드라인
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                category: 'mental',
+                catLabel: '수면/마음건강',
+                badgeBg: 'bg-indigo-100 text-indigo-800',
+                title: '학업 스트레스 완화 횡격막 호흡법',
+                shortDesc: '코로 4초간 숨을 마시고, 2초 멈춘 후, 6초간 내뱉어 자율신경을 안정시킵니다.',
+                source: '출처: 보건복지부 / 국립정신건강센터',
+                icon: 'fa-brain',
+                iconBg: 'bg-indigo-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">🧘 국립정신건강센터 안심 호흡법</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mb-3">긴장이나 시험 전 스트레스 상황에서 부교감 신경을 활성화합니다.</p>
+                    <ol class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-decimal pl-5">
+                        <li>편안한 자세로 앉아 배 위에 손을 올립니다.</li>
+                        <li>4초 동안 코로 숨을 천천히 마시며 배를 부풀립니다.</li>
+                        <li>2초간 숨을 멈춥니다.</li>
+                        <li>6초 동안 입으로 숨을 내쉬며 배를 집어넣습니다.</li>
+                    </ol>
+                    <div class="p-3 bg-indigo-50 rounded-xl text-xs text-indigo-800 font-medium border border-indigo-200">
+                        📌 청소년 전문 상담 기관: 청소년전화 1388 (24시간 운영)
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                category: 'mental',
+                catLabel: '수면/마음건강',
+                badgeBg: 'bg-purple-100 text-purple-800',
+                title: '수면 위생 & 취침 전 스마트폰 디톡스',
+                shortDesc: '취침 최소 30분 전 스마트폰 빛(블루라이트) 차단이 멜라토닌 분비를 돕습니다.',
+                source: '출처: 질병관리청 / 대한수면학회',
+                icon: 'fa-moon',
+                iconBg: 'bg-purple-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">🌙 청소년 수면 건강을 위한 4대 수칙</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-disc pl-5">
+                        <li><strong>수면 시간:</strong> 청소년 권장 수면 시간은 8~10시간입니다.</li>
+                        <li><strong>블루라이트 차단:</strong> 밤늦게 스마트폰 빛을 받으면 뇌가 낮으로 인식해 멜라토닌 분비가 억제됩니다.</li>
+                        <li><strong>일정한 수면 주기:</strong> 주말에도 평일과 2시간 이상 차이 나지 않도록 규칙적인 시각에 잠자리에 듭니다.</li>
+                    </ul>
+                    <div class="p-3 bg-purple-50 rounded-xl text-xs text-purple-800 font-medium border border-purple-200">
+                        📌 검증 근거: 대한수면학회 청소년 수면 위생 수칙
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                category: 'hygiene',
+                catLabel: '위생/응급',
+                badgeBg: 'bg-blue-100 text-blue-800',
+                title: '올바른 구강 관리 (3-3-3 양치법 & 치실)',
+                shortDesc: '식후 3분 이내, 3분 동안, 하루 3번 이상 칫솔질하여 구강 질환을 예방하세요.',
+                source: '출처: 대한치과의사협회',
+                icon: 'fa-tooth',
+                iconBg: 'bg-blue-500',
+                fullText: `
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">🦷 올바른 양치질 및 구강 관리법</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-4 list-disc pl-5">
+                        <li><strong>회전법 칫솔질:</strong> 칫솔을 잇몸에서 치아 방향으로 쓸어내리듯 닦습니다.</li>
+                        <li><strong>혀 닦기:</strong> 구취의 원인이 되는 혀 표면의 설태를 꼼꼼히 제거합니다.</li>
+                        <li><strong>치실 사용:</strong> 칫솔이 닿지 않는 치아 사이 면은 치실을 사용하여 치태를 없앱니다.</li>
+                    </ul>
+                    <div class="p-3 bg-blue-50 rounded-xl text-xs text-blue-800 font-medium border border-blue-200">
+                        📌 검증 근거: 대한치과의사협회 구강보건 수칙
+                    </div>
+                `
+            }
+        ];
+
+        // --- 2. Drink Calculator Items ---
+        const drinksData = [
+            { id: 'energy', name: '에너지음료 (1캔)', caffeine: 80, sugar: 27, icon: 'fa-bolt text-amber-400' },
+            { id: 'cola', name: '탄산음료 (1캔)', caffeine: 30, sugar: 27, icon: 'fa-bottle-droplet text-red-400' },
+            { id: 'latte', name: '달콤한 카페라떼', caffeine: 110, sugar: 22, icon: 'fa-mug-hot text-amber-600' },
+            { id: 'bubble', name: '버블티 (1잔)', caffeine: 45, sugar: 38, icon: 'fa-glass-water text-purple-400' },
+            { id: 'icedtea', name: '아이스타 (1잔)', caffeine: 25, sugar: 28, icon: 'fa-whiskey-glass text-amber-500' },
+            { id: 'chocolatte', name: '초코라떼 (1잔)', caffeine: 10, sugar: 32, icon: 'fa-cookie text-amber-700' }
+        ];
+
+        let selectedDrinkCounts = { energy: 0, cola: 0, latte: 0, bubble: 0, icedtea: 0, chocolatte: 0 };
+
+        // --- 3. 10 Expanded Quiz Questions ---
+        const quizData = [
+            {
+                category: '시력 및 자세',
+                question: '컴퓨터 모니터를 볼 때 20분마다 20초 동안 6m 이상 먼 곳을 응시하면 눈의 조절근 피로가 완화된다.',
+                answer: true,
+                desc: '정답은 O 입니다. 대한안과학회 및 미국안과학회(AAO)에서 권장하는 공식 20-20-20 수칙입니다.'
+            },
+            {
+                category: '카페인/영양',
+                question: '체중 50kg 청소년의 하루 카페인 일일 최대 권고량은 약 125mg 이하이다.',
+                answer: true,
+                desc: '정답은 O 입니다. 식약처 기준 청소년 카페인 권장량은 체중 1kg당 2.5mg 이하입니다.'
+            },
+            {
+                category: '위생/감염예방',
+                question: '비누 없이 물로만 10초 정도 손을 씻어도 세균 및 바이러스의 90% 이상이 제거된다.',
+                answer: false,
+                desc: '정답은 X 입니다. 질병관리청 연구에 의하면 흐르는 물과 비누로 30초 이상 6단계로 문질러야 세균 제거 효과가 높습니다.'
+            },
+            {
+                category: '응급처치',
+                question: '갑자기 쓰러진 환자에게 심폐소생술(CPR)을 시행할 때 가슴 압박 속도는 분당 100~120회가 적당하다.',
+                answer: true,
+                desc: '정답은 O 입니다. 소방청 표준 지침에 따라 분당 100~120회 속도로 5~6cm 깊이로 가슴을 누릅니다.'
+            },
+            {
+                category: '수면 및 디지털',
+                question: '잠들기 직전 스마트폰의 화면을 보는 것은 뇌의 멜라토닌 분비를 촉진하여 숙면을 유도한다.',
+                answer: false,
+                desc: '정답은 X 입니다. 스마트폰의 블루라이트는 수면 유도 호르몬인 멜라토닌 분비를 억제하여 수면 장애를 일으킵니다.'
+            },
+            {
+                category: '디지털 자세',
+                question: '고개를 60도 숙이고 스마트폰을 시청하면 목 뼈에 가해지는하중이 약 27kg에 달한다.',
+                answer: true,
+                desc: '정답은 O 입니다. 척추신경외과 연구에 따르면 고개를 숙일수록 목 뼈 부하가 최대 5배 이상 증가합니다.'
+            },
+            {
+                category: '영양 및 당류',
+                question: '제로 칼로리 음료가 아닌 일반 탄산음료 1캔에는 청소년 일일 당류 권장량(25g)에 달하는 당이 들어있다.',
+                answer: true,
+                desc: '정답은 O 입니다. 일반 탄산음료 1캔(250ml)에는 약 25~30g의 액상과당이 포함되어 있습니다.'
+            },
+            {
+                category: '구강건강',
+                question: '탄산음료를 마신 직후에는 즉시 칫솔질을 하는 것이 치아 에나멜층 보호에 가장 유리하다.',
+                answer: false,
+                desc: '정답은 X 입니다. 산성이 높은 음료나 음식을 먹은 직후에는 치아 표면이 약해져 있으므로 물로 헹군 후 30분 뒤에 양치하는 것이 좋습니다.'
+            },
+            {
+                category: '응급처치',
+                question: '코피가 날 때는 고개를 뒤로 넘겨 피가 목으로 넘어가게 하는 것이 올바른 응급처치이다.',
+                answer: false,
+                desc: '정답은 X 입니다. 고개를 숙이고 콧볼을 지그시 10분간 눌러주어야 피가 기도나 위로 넘어가는 것을 막을 수 있습니다.'
+            },
+            {
+                category: '마음건강',
+                question: '코로 깊게 마시고 천천히 내뱉는 횡격막 호흡은 자율신경계 중 부교감 신경을 활성화하여 마음을 안정시킨다.',
+                answer: true,
+                desc: '정답은 O 입니다. 국립정신건강센터에서도 스트레스 및 긴장 완화법으로 횡격막 호흡법을 권장합니다.'
+            }
+        ];
+
+        // --- Navigation ---
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // --- Render Campaign Cards ---
+        function renderCampaigns(filter = 'all') {
+            const container = document.getElementById('campaign-grid');
+            container.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? campaignsData 
+                : campaignsData.filter(item => item.category === filter);
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg transition flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${item.badgeBg}">
+                                ${item.catLabel}
+                            </span>
+                        </div>
+                        <div class="w-11 h-11 ${item.iconBg} text-white rounded-xl flex items-center justify-center text-lg mb-3.5 shadow-sm group-hover:scale-105 transition-transform">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm sm:text-base mb-2 leading-snug hover:text-health-600 transition cursor-pointer" onclick="openModal(${item.id})">
+                            ${item.title}
+                        </h4>
+                        <p class="text-xs text-slate-500 leading-relaxed line-clamp-2 mb-3">${item.shortDesc}</p>
+                        <p class="text-[11px] font-medium text-slate-400"><i class="fa-solid fa-building-columns mr-1"></i>${item.source}</p>
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-end text-xs">
+                        <button onclick="openModal(${item.id})" class="text-health-600 font-bold hover:underline flex items-center gap-1">
+                            상세 수칙 보기 <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCampaigns(category, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap transition';
+            });
+            btnElement.className = 'filter-btn bg-health-600 text-white text-xs font-bold px-3 py-2 rounded-xl whitespace-nowrap transition';
+            renderCampaigns(category);
+        }
+
+        // --- Modal Control ---
+        function openModal(id) {
+            const item = campaignsData.find(c => c.id === id);
+            if (!item) return;
+
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${item.badgeBg}">${item.catLabel}</span>
+                    <span class="text-xs font-semibold text-slate-400">${item.source}</span>
+                </div>
+                ${item.fullText}
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+                    <button onclick="closeModal()" class="bg-slate-900 text-white font-bold text-xs px-5 py-2.5 rounded-xl hover:bg-slate-800 transition">
+                        닫기
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById('campaign-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.firstElementChild.classList.remove('scale-95');
+            modal.firstElementChild.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('campaign-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.firstElementChild.classList.remove('scale-100');
+            modal.firstElementChild.classList.add('scale-95');
+        }
+
+        // --- Drink Calculator Logic ---
+        function renderDrinkSelector() {
+            const container = document.getElementById('drink-selector-list');
+            container.innerHTML = '';
+
+            drinksData.forEach(item => {
+                const count = selectedDrinkCounts[item.id] || 0;
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-2xl border transition cursor-pointer flex items-center justify-between ${count > 0 ? 'bg-slate-700/80 border-amber-500' : 'bg-slate-900/60 border-slate-700 hover:border-slate-600'}`;
+                card.onclick = () => addDrink(item.id);
+                card.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid ${item.icon} text-lg"></i>
+                        <div>
+                            <div class="text-xs font-bold text-white">${item.name}</div>
+                            <div class="text-[10px] text-slate-400">카페인 ${item.caffeine}mg | 당 ${item.sugar}g</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-6 h-6 rounded-lg bg-slate-800 text-white font-bold text-xs flex items-center justify-center">${count}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addDrink(drinkId) {
+            selectedDrinkCounts[drinkId] = (selectedDrinkCounts[drinkId] || 0) + 1;
+            renderDrinkSelector();
+            updateDrinkCalcTotals();
+        }
+
+        function resetDrinkCalc() {
+            Object.keys(selectedDrinkCounts).forEach(k => selectedDrinkCounts[k] = 0);
+            renderDrinkSelector();
+            updateDrinkCalcTotals();
+        }
+
+        function updateDrinkCalcTotals() {
+            let totalCaffeine = 0;
+            let totalSugar = 0;
+
+            drinksData.forEach(d => {
+                const count = selectedDrinkCounts[d.id] || 0;
+                totalCaffeine += d.caffeine * count;
+                totalSugar += d.sugar * count;
+            });
+
+            // Limits: Caffeine 125mg, Sugar 25g
+            const cafPercent = Math.min(100, Math.round((totalCaffeine / 125) * 100));
+            const sugPercent = Math.min(100, Math.round((totalSugar / 25) * 100));
+
+            document.getElementById('caffeine-val-text').textContent = `${totalCaffeine} / 125 mg`;
+            document.getElementById('caffeine-bar').style.width = `${cafPercent}%`;
+
+            document.getElementById('sugar-val-text').textContent = `${totalSugar} / 25 g`;
+            document.getElementById('sugar-bar').style.width = `${sugPercent}%`;
+
+            const adviceBox = document.getElementById('calc-advice-box');
+            if (totalCaffeine === 0 && totalSugar === 0) {
+                adviceBox.className = 'p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs leading-relaxed text-slate-300';
+                adviceBox.innerHTML = '음료 항목을 선택하여 섭취량을 계산해 보세요.';
+            } else if (totalCaffeine > 125 || totalSugar > 25) {
+                adviceBox.className = 'p-4 rounded-2xl bg-rose-950/60 border border-rose-800 text-xs leading-relaxed text-rose-200';
+                adviceBox.innerHTML = `⚠️ <strong>일일 권장량 초과 경고!</strong><br>카페인이나 당류 중 하나 이상이 청소년 일일 기준치를 넘었습니다. 물이나 제로 음료로 대체하는 것을 권장합니다.`;
+            } else {
+                adviceBox.className = 'p-4 rounded-2xl bg-emerald-950/60 border border-emerald-800 text-xs leading-relaxed text-emerald-200';
+                adviceBox.innerHTML = `✅ <strong>적정 범위 유지 중!</strong><br>현재까지는 청소년 일일 카페인 및 당류 권장량 내에 위치합니다. 적절한 조절을 유지하세요.`;
+            }
+        }
+
+        // --- Quiz Engine ---
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        function loadQuizQuestion() {
+            const q = quizData[currentQuizIndex];
+            document.getElementById('quiz-progress-text').textContent = `문제 ${currentQuizIndex + 1} / ${quizData.length}`;
+            document.getElementById('quiz-category').textContent = q.category;
+            document.getElementById('quiz-question').textContent = q.question;
+            
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.className = 'hidden p-4 rounded-2xl mb-6 text-xs sm:text-sm font-medium';
+            feedback.textContent = '';
+
+            document.getElementById('quiz-next-btn-wrap').classList.add('hidden');
+        }
+
+        function submitAnswer(userAns) {
+            const q = quizData[currentQuizIndex];
+            const feedback = document.getElementById('quiz-feedback');
+            
+            if (userAns === q.answer) {
+                quizScore++;
+                feedback.className = 'p-4 rounded-2xl mb-6 text-xs sm:text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> <strong>정답입니다!</strong> ${q.desc}`;
+            } else {
+                feedback.className = 'p-4 rounded-2xl mb-6 text-xs sm:text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i> <strong>아쉽네요!</strong> ${q.desc}`;
+            }
+
+            feedback.classList.remove('hidden');
+            document.getElementById('quiz-next-btn-wrap').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+            
+            document.getElementById('quiz-score').textContent = quizScore;
+            
+            const msg = document.getElementById('quiz-evaluation-msg');
+            if (quizScore >= 9) {
+                msg.textContent = '🎉 완벽합니다! 교내 보건 및 건강 관리 지식이 박사급입니다!';
+            } else if (quizScore >= 6) {
+                msg.textContent = '👍 우수한 보건 지식 수준입니다! 틀린 문제를 상단 가이드에서 재확인하세요.';
+            } else {
+                msg.textContent = '✏️ 상단의 보건 캠페인 가이드를 천천히 읽어보시면 큰 도움이 됩니다.';
+            }
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // --- Self Diagnostics Tabs & Logic ---
+        function switchDiagTab(tab) {
+            const postureBtn = document.getElementById('tab-btn-posture');
+            const sleepBtn = document.getElementById('tab-btn-sleep');
+            const posturePanel = document.getElementById('diag-panel-posture');
+            const sleepPanel = document.getElementById('diag-panel-sleep');
+
+            if (tab === 'posture') {
+                postureBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-health-600 text-white transition';
+                sleepBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                posturePanel.classList.remove('hidden');
+                sleepPanel.classList.add('hidden');
+            } else {
+                sleepBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-indigo-600 text-white transition';
+                postureBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                sleepPanel.classList.remove('hidden');
+                posturePanel.classList.add('hidden');
+            }
+        }
+
+        function calcPostureRisk() {
+            const count = document.querySelectorAll('.posture-chk:checked').length;
+            const resEl = document.getElementById('posture-result');
+
+            if (count === 0) {
+                resEl.innerHTML = '<span class="text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> 매우 올바른 자세입니다!</span>';
+            } else if (count <= 2) {
+                resEl.innerHTML = '<span class="text-amber-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 주의: 20분마다 자세를 교정하세요.</span>';
+            } else {
+                resEl.innerHTML = '<span class="text-rose-600"><i class="fa-solid fa-circle-exclamation mr-1"></i> 위험: 모니터 높이 조정과 1분 스트레칭 필수!</span>';
+            }
+        }
+
+        function calcSleepRisk() {
+            const count = document.querySelectorAll('.sleep-chk:checked').length;
+            const resEl = document.getElementById('sleep-result');
+
+            if (count === 0) {
+                resEl.innerHTML = '<span class="text-emerald-600"><i class="fa-solid fa-circle-check mr-1"></i> 건강한 수면 패턴을 지키고 계시네요!</span>';
+            } else if (count <= 2) {
+                resEl.innerHTML = '<span class="text-amber-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 주의: 취침 전 스마트폰 사용을 줄여보세요.</span>';
+            } else {
+                resEl.innerHTML = '<span class="text-purple-600"><i class="fa-solid fa-moon mr-1"></i> 수면 부족 위험: 규칙적인 취침 시간에 신경쓰세요.</span>';
+            }
+        }
+
+        // --- Stretching Timer Engine (4 Presets) ---
+        let timerSeconds = 60;
+        let initialSeconds = 60;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('timer-display').textContent = formatted;
+        }
+
+        function setTimerPreset(seconds, title, type) {
+            resetTimer();
+            timerSeconds = seconds;
+            initialSeconds = seconds;
+            updateTimerDisplay();
+
+            document.getElementById('timer-title').textContent = title;
+            const desc = document.getElementById('timer-desc');
+            const icon = document.getElementById('timer-icon');
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.className = 'preset-btn bg-white/10 text-slate-300 border border-white/10 hover:bg-white/20 text-xs font-bold px-3.5 py-2.5 rounded-xl transition';
+            });
+
+            if (type === 'pose') {
+                document.getElementById('preset-pose').className = 'preset-btn bg-health-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition';
+                desc.textContent = '허리를 곧게 펴고 고개를 천천히 오른쪽, 왼쪽으로 10초씩 지그시 눌러줍니다.';
+                icon.innerHTML = '<i class="fa-solid fa-spa"></i>';
+            } else if (type === 'eye') {
+                document.getElementById('preset-eye').className = 'preset-btn bg-health-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition';
+                desc.textContent = '창밖 먼 곳이나 6m 이상 떨어진 대상을 20초간 지긋이 응시합니다.';
+                icon.innerHTML = '<i class="fa-solid fa-eye"></i>';
+            } else if (type === 'breath') {
+                document.getElementById('preset-breath').className = 'preset-btn bg-health-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition';
+                desc.textContent = '4초간 코로 천천히 숨을 들이마시고, 2초간 멈춘 후, 6초간 입으로 천천히 내뱉습니다.';
+                icon.innerHTML = '<i class="fa-solid fa-wind"></i>';
+            } else if (type === 'wrist') {
+                document.getElementById('preset-wrist').className = 'preset-btn bg-health-600 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition';
+                desc.textContent = '양손 팔을 앞으로 펴고 손가락을 몸쪽으로 당겨 손목 이완 및 깍지 끼고 허리를 좌우로 숙입니다.';
+                icon.innerHTML = '<i class="fa-solid fa-child"></i>';
+            }
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            isTimerRunning = true;
+            document.getElementById('timer-toggle-text').textContent = '일시정지';
+            document.getElementById('timer-toggle-icon').className = 'fa-solid fa-pause mr-2';
+
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    playTimerBeep();
+                    showToast('휴식/스트레칭 타이머가 완료되었습니다! 👏');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timer-toggle-text').textContent = '시작하기';
+            document.getElementById('timer-toggle-icon').className = 'fa-solid fa-play mr-2';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = initialSeconds;
+            updateTimerDisplay();
+        }
+
+        function playTimerBeep() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.value = 587.33; // D5 Note
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.5);
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initialization
+        window.onload = function () {
+            renderCampaigns('all');
+            renderDrinkSelector();
+            updateDrinkCalcTotals();
+            loadQuizQuestion();
+            updateTimerDisplay();
+        };
+    </script>
+</body>
+</html>
